@@ -591,7 +591,11 @@ def main():
     cfg, prods = load()
     if a.url:
         cfg["url_base"] = a.url
-    VERSION = date.today().strftime("%Y%m%d")
+    import hashlib  # versión = huella del CSS+JS: si cambian, el navegador baja la versión nueva
+    h = hashlib.sha1()
+    for fn in ("belavi.css", "app.js"):
+        h.update(open(os.path.join(HERE, "src", fn), "rb").read())
+    VERSION = h.hexdigest()[:8]
     os.makedirs(OUT, exist_ok=True)
     copytree(os.path.join(HERE, "static"), OUT)
     for fn in ("belavi.css", "app.js"):
