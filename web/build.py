@@ -31,6 +31,7 @@ CATEGORIAS = [
 ]
 KW = {"labios": "labial labiales labio boca gloss lip brillo", "rostro": "cara piel maquillaje", "ojos": "mascara rimel pestanas pestañas",
       "cejas": "ceja", "skincare": "limpieza piel cuidado desmaquillar", "brochas": "brocha pincel pinceles accesorios"}
+SUGERENCIAS = ["labial", "gloss", "base", "corrector", "rubor", "bronceador", "pestañina", "NYX", "e.l.f.", "Maybelline"]
 ESTADOS = ["Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar", "Carabobo", "Cojedes", "Delta Amacuro",
            "Distrito Capital", "Falcón", "Guárico", "La Guaira", "Lara", "Mérida", "Miranda", "Monagas", "Nueva Esparta",
            "Portuguesa", "Sucre", "Táchira", "Trujillo", "Yaracuy", "Zulia"]
@@ -148,11 +149,11 @@ def card(cfg, p, pre, eager=False):
         b = bs(cfg, p["precio_min"])
         price = '<span class="usd">%s%s</span>%s' % (desde, usd(p["precio_min"]), ('<span class="bs">%s</span>' % b) if b else "")
         btn = "" if agotado else ('<button class="add js-add" type="button" data-slug="%s" aria-label="Agregar %s al pedido">%s</button>' % (e(p["slug"]), e(p["producto"]), ICON_PLUS))
-    return ('<article class="pcard card" data-slug="%s" data-marca="%s" data-precio="%s" data-cat="%s" data-text="%s">'
+    return ('<article class="pcard card" data-slug="%s" data-marca="%s" data-precio="%s" data-cat="%s" data-sub="%s" data-stock="%d" data-text="%s">'
             '<div class="pimg">%s%s</div><div class="brand">%s</div>'
             '<h3 class="name"><a href="%s">%s</a></h3>%s'
             '<div class="row"><div class="price">%s</div>%s</div></article>') % (
-        e(p["slug"]), e(p["marca"]), p["precio_min"] if p["precio_min"] is not None else 9999, e(p["categoria"]),
+        e(p["slug"]), e(p["marca"]), p["precio_min"] if p["precio_min"] is not None else 9999, e(p["categoria"]), e(p["subcategoria"]), 1 if p["stock"] > 0 else 0,
         e((p["marca"] + " " + p["producto"] + " " + p["subcategoria"] + " " + KW.get(p["categoria"], "") + " " + " ".join(v["nombre"] for v in p["variantes"])).lower()),
         media, tag, e(p["marca"]), url, e(p["producto"]), ('<div class="swatches" aria-hidden="true">%s</div>' % sw) if sw else "", price, btn)
 
@@ -163,7 +164,7 @@ def header(pre, active):
     return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="wrap">
   <a class="logo" href="{pre}" aria-label="Belavi, inicio"><img src="{pre}brand/imagotipo-fuscia.svg" alt="Belavi" width="88" height="26"></a>
-  <form class="header-search" action="{pre}tienda/" role="search"><label>{ICON_SEARCH}<span class="sr-only">Buscar</span><input type="search" name="q" placeholder="busca un labial, una base, tu marca…" autocomplete="off"></label></form>
+  <form class="header-search js-hs" action="{pre}tienda/" role="search"><label>{ICON_SEARCH}<span class="sr-only">Buscar</span><input type="search" name="q" placeholder="busca un labial, una base, tu marca…" autocomplete="off" aria-autocomplete="list" aria-controls="hs-pop" aria-expanded="false"></label><div class="hs-pop" id="hs-pop" hidden></div></form>
   <nav class="nav" aria-label="Principal">{links}</nav>
   <div class="header-actions">
     <button class="icon-btn js-open-search" type="button" aria-label="Buscar">{ICON_SEARCH}</button>
@@ -193,6 +194,7 @@ def layers(pre):
     return f'''<div class="layer search-layer" id="capa-busqueda" role="dialog" aria-modal="true" aria-label="Buscar productos"><div class="panel">
   <div class="wrap" style="padding:0">
   <form class="searchbox" action="{pre}tienda/" role="search"><label>{ICON_SEARCH}<span class="sr-only">Buscar</span><input class="js-search-input" type="search" name="q" placeholder="busca un labial, una base, tu marca…" autocomplete="off"></label><button class="link-btn js-close" type="button">cerrar</button></form>
+  <div class="js-sug-wrap"><p class="label" style="margin:22px 0 10px">Búsquedas populares</p><div class="sug js-sug"></div></div>
   <p class="label" style="margin:22px 0 10px">Categorías</p>
   <div class="chips">{"".join('<a class="chip" href="%stienda/%s/">%s</a>' % (pre, c[0], c[1]) for c in CATEGORIAS)}</div>
   <p class="label js-search-count" style="margin:20px 0 10px" aria-live="polite"></p>
@@ -233,7 +235,7 @@ def page(cfg, path, title, desc, body, pre, active="", jsonld=None, noindex=Fals
         head.append('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s")</script>' % (e(an["ga4"]), e(an["ga4"])))
     if an.get("meta_pixel"):
         head.append("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','%s');fbq('track','PageView');</script>" % e(an["meta_pixel"]))
-    conf = {"wa": re.sub(r"\D", "", cfg.get("whatsapp") or ""), "tasa": cfg.get("tasa_bcv"), "pre": pre}
+    conf = {"wa": re.sub(r"\D", "", cfg.get("whatsapp") or ""), "tasa": cfg.get("tasa_bcv"), "pre": pre, "sug": SUGERENCIAS}
     return f'''<!doctype html>
 <html lang="es-VE">
 <head>
@@ -380,24 +382,44 @@ def tienda(cfg, prods, cat=None):
         path = "tienda/"
         bc = [("Inicio", ""), ("Tienda", path)]
     grid = "".join(card(cfg, p, pre, eager=i < 2) for i, p in enumerate(lista))
-    filtros = "".join('<label class="opt"><input type="checkbox" name="marca" value="%s"><b>%s</b></label>' % (e(m), e(m)) for m in marcas)
-    orden = "".join('<label class="opt"><input type="radio" name="orden" value="%s"%s><b>%s</b></label>' % (v, " checked" if i == 0 else "", t)
-                    for i, (v, t) in enumerate((("", "como vienen"), ("asc", "precio: menor a mayor"), ("desc", "precio: mayor a menor"))))
+    from collections import Counter
+    subs = Counter(p["subcategoria"] for p in lista)
+    mc = Counter(p["marca"] for p in lista)
+    def checks(name, cnt, top=6):
+        items = sorted(cnt.items(), key=lambda x: (-x[1], x[0].lower()))
+        h = "".join('<label class="fopt%s"><input type="checkbox" name="%s" value="%s"><span>%s</span><small>%d</small></label>' % (
+            " fopt-more" if i >= top else "", name, e(k), e(k), n) for i, (k, n) in enumerate(items))
+        return h + ('<button type="button" class="link-btn js-more" data-l="ver %d más">ver %d más</button>' % (len(items) - top, len(items) - top) if len(items) > top else "")
+    rangos = [("", "todos"), ("0-10", "hasta $10"), ("11-13", "$11 a $13"), ("14-15", "$14 a $15"), ("16-999", "$16 o más")]
+    precio = "".join('<label class="fopt"><input type="radio" name="precio" value="%s"%s><span>%s</span></label>' % (v, " checked" if not v else "", t) for v, t in rangos)
+    orden = "".join('<option value="%s">%s</option>' % (v, t) for v, t in (("", "recomendados"), ("asc", "menor precio"), ("desc", "mayor precio"), ("az", "nombre A–Z")))
     vacio = "" if lista else '<p class="serif" style="margin:10px 0 18px">Todavía no tenemos productos en esta zona. Escríbenos y te decimos cuándo llegan.</p>'
+    filtros = f'''<div class="layer filters" id="capa-filtros" role="dialog" aria-modal="true" aria-labelledby="filtros-titulo"><div class="scrim js-close"></div><div class="sheet">
+  <div class="grab"></div><div class="sheet-head"><h2 id="filtros-titulo">tus <span class="pill pill-fuscia">filtros</span></h2><button class="icon-btn js-close" type="button" aria-label="Cerrar">{ICON_X}</button></div>
+  <form class="js-filters">
+    <fieldset class="fgroup"><legend class="legend">Ordenar</legend><select class="input js-orden" name="orden" aria-label="Ordenar">{orden}</select></fieldset>
+    <fieldset class="fgroup"><legend class="legend">Tipo de producto</legend>{checks("sub", subs)}</fieldset>
+    <fieldset class="fgroup"><legend class="legend">Marca</legend>{checks("marca", mc)}</fieldset>
+    <fieldset class="fgroup"><legend class="legend">Precio</legend>{precio}</fieldset>
+    <fieldset class="fgroup"><legend class="legend">Disponibilidad</legend><label class="fopt"><input type="checkbox" name="stock" value="1"><span>solo disponibles</span></label></fieldset>
+    <div class="actions factions"><button class="btn btn-secondary js-clear" type="reset" style="flex:1">limpiar</button><button class="btn btn-primary js-apply" type="submit" style="flex:1">Ver productos</button></div>
+  </form>
+</div></div>'''
     body = f'''{crumbs(pre, bc)}
 <section class="zona" style="background-image:url({pre}brand/patron-3.svg)"><div class="wrap"><div class="card"><h1>{h1}</h1><p class="serif">{e(intro)}</p></div></div></section>
 <div class="wrap">
   <nav class="chips" aria-label="Categorías" style="margin-top:16px">{chips}</nav>
-  <div class="toolbar"><p class="label js-count" aria-live="polite">{len(lista)} productos</p>{'<button class="btn btn-secondary btn-sm js-open-filters" type="button" aria-controls="capa-filtros">' + ICON_FILTER + ' filtros</button>' if lista else ''}</div>
-  <h2 class="sr-only">Productos</h2>{vacio}<div class="grid js-grid">{grid}</div>
-  <p class="small" style="margin-top:12px">Los bolívares salen de la tasa BCV del día. El precio en dólares es el que manda.</p>
+  <div class="shop{' no-filters' if not lista else ''}">
+    {filtros if lista else ''}
+    <div class="shop-main">
+      <div class="toolbar"><p class="label js-count" aria-live="polite">{len(lista)} productos</p><a class="small js-clear-q" href="./" hidden>quitar búsqueda ×</a>{'<button class="btn btn-secondary btn-sm js-open-filters" type="button" aria-controls="capa-filtros">' + ICON_FILTER + ' filtros</button>' if lista else ''}</div>
+      <h2 class="sr-only">Productos</h2>{vacio}<div class="grid js-grid">{grid}</div>
+      <p class="small js-none" style="margin-top:12px" hidden>No hay productos con esos filtros. Prueba quitando alguno.</p>
+      <p class="small" style="margin-top:12px">Los bolívares salen de la tasa BCV del día. El precio en dólares es el que manda.</p>
+    </div>
+  </div>
   <div class="card empty" style="margin-top:22px"><h2>¿quieres algo que no ves aquí?</h2><p class="serif">Pídelo por WhatsApp: te decimos si lo tenemos y te ayudamos a elegir el tono.</p><a class="btn btn-whatsapp js-wa" data-wa="Hola Belavi, estoy buscando: " href="{wa_link(cfg, "Hola Belavi, estoy buscando: ")}" rel="noopener" target="_blank">{ICON_WA}Pídelo por WhatsApp</a></div>
-</div>
-<div class="layer" id="capa-filtros" role="dialog" aria-modal="true" aria-labelledby="filtros-titulo"><div class="scrim js-close"></div><div class="sheet">
-  <div class="grab"></div><div class="sheet-head"><h2 id="filtros-titulo">tus <span class="pill pill-fuscia">filtros</span></h2><button class="icon-btn js-close" type="button" aria-label="Cerrar">{ICON_X}</button></div>
-  <form class="js-filters"><fieldset><legend class="legend">Marca</legend>{filtros}</fieldset><fieldset style="margin-top:14px"><legend class="legend">Ordenar</legend>{orden}</fieldset>
-  <div class="actions"><button class="btn btn-secondary js-clear" type="reset" style="flex:1">limpiar</button><button class="btn btn-primary" type="submit" style="flex:1">Aplicar</button></div></form>
-</div></div>'''
+</div>'''
     items = [{"@type": "ListItem", "position": i + 1, **({"url": cfg["url_base"].rstrip("/") + "/producto/%s/" % p["slug"]} if cfg.get("url_base") else {"name": p["producto"]})} for i, p in enumerate(lista)]
     ld = [ld_crumbs(cfg, bc), {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": items}]
     return page(cfg, path, title, intro if cat else "Catálogo de maquillaje en Maracaibo: labios, rostro, ojos, skincare y brochas. Precios en dólares y asesoría por WhatsApp.",
