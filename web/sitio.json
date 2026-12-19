@@ -1,0 +1,51 @@
+{
+  "_leeme": "Datos del sitio. Lo que esté en null o vacío no se muestra (o se muestra como 'te lo confirmamos por WhatsApp'). Nada de aquí se inventa: Paul y Viky lo llenan. Ver web/README.md.",
+
+  "nombre": "Belavi",
+  "url_base": "",
+  "descripcion": "Tienda de maquillaje en Maracaibo: e.l.f., Maybelline, NYX y más, con asesoría por WhatsApp. Envíos a toda Venezuela y delivery en Maracaibo y Villa del Rosario.",
+  "ciudad": "Maracaibo",
+  "estado": "Zulia",
+
+  "whatsapp": "",
+  "_whatsapp": "Número en formato internacional sin + ni espacios, ej. 584140000000. Mientras esté vacío, WhatsApp abre y la clienta elige el contacto.",
+
+  "tasa_bcv": null,
+  "tasa_fecha": "",
+  "_tasa": "Bs por 1 USD según el BCV. Si es null, no se muestran bolívares. Actualizar el día que se publique.",
+
+  "redes": {
+    "instagram": "https://www.instagram.com/belavi.ve/",
+    "tiktok": "",
+    "facebook": ""
+  },
+
+  "zonas_delivery": [
+    {"nombre": "Norte", "tarifa_usd": null},
+    {"nombre": "Centro", "tarifa_usd": null},
+    {"nombre": "Sur", "tarifa_usd": null},
+    {"nombre": "Villa del Rosario", "tarifa_usd": null}
+  ],
+  "_zonas": "Las zonas y tarifas son las del diseño, sin precio confirmado. Con tarifa null se muestra 'te la confirmamos por WhatsApp'.",
+
+  "pagos": [
+    {"nombre": "Pago Móvil", "moneda": "en bolívares, a tasa BCV del día", "datos": []},
+    {"nombre": "Zelle", "moneda": "en dólares", "datos": []},
+    {"nombre": "USDT", "moneda": "red TRC20", "datos": []}
+  ],
+  "_pagos": "datos = [{\"etiqueta\": \"Banco\", \"valor\": \"...\"}]. Vacío = 'te pasamos los datos por WhatsApp al confirmar'.",
+
+  "faq": [
+    {"p": "¿Los precios son en dólares o en bolívares?", "r": "En dólares. Los bolívares son referencia a la tasa BCV del día y se recalculan al confirmar tu pedido."},
+    {"p": "¿Cuánto tarda mi pedido?", "r": "En Maracaibo y Villa del Rosario coordinamos el día y la hora contigo por WhatsApp. Por encomienda depende de tu ciudad y te damos el número de guía cuando sale."},
+    {"p": "¿Puedo cambiar un tono si no me gusta?", "r": "Por higiene no aceptamos devoluciones de maquillaje abierto. Por eso te asesoramos antes de que compres: pregúntanos todo lo que necesites."},
+    {"p": "¿Los productos son originales?", "r": "Sí. Trabajamos marcas originales como e.l.f., Maybelline, NYX y L'Oréal, y siempre te decimos qué tenemos en mano."},
+    {"p": "¿Cómo pido mi tarjeta de fidelidad?", "r": "Pídela en tu primera compra. Es física: a las 8 compras, la 9na lleva 15% de descuento."}
+  ],
+
+  "analitica": {
+    "ga4": "",
+    "meta_pixel": "",
+    "google_verificacion": ""
+  }
+}
