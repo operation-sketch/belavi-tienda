@@ -1,0 +1,1119 @@
+{
+ "elf-blush-palette": {
+  "general": [],
+  "variantes": {
+   "light": [
+    {
+     "f": "productos/elf-blush-palette--light-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-blush-palette--light-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-blush-palette--light-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "elf-camo-liquid-blush": {
+  "general": [
+   {
+    "f": "productos/elf-camo-liquid-blush--general-1.webp",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "f": "productos/elf-camo-liquid-blush--general-2.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {
+   "cheeky-lychee": [
+    {
+     "f": "productos/elf-camo-liquid-blush--cheeky-lychee-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-blush--cheeky-lychee-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "copper-etiquette": [
+    {
+     "f": "productos/elf-camo-liquid-blush--copper-etiquette-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-blush--copper-etiquette-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "pinky-promise": [
+    {
+     "f": "productos/elf-camo-liquid-blush--pinky-promise-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-blush--pinky-promise-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "suave-mauve": [
+    {
+     "f": "productos/elf-camo-liquid-blush--suave-mauve-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-blush--suave-mauve-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-blush--suave-mauve-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "Nu0u7aTEMtI",
+   "short": true,
+   "canal": "e.l.f. Cosmetics"
+  }
+ },
+ "elf-camo-liquid-bronzer-contour": {
+  "general": [],
+  "variantes": {
+   "light": [
+    {
+     "f": "productos/elf-camo-liquid-bronzer-contour--light-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-bronzer-contour--light-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-bronzer-contour--light-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-bronzer-contour--light-4.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-bronzer-contour--light-5.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-camo-liquid-bronzer-contour--light-6.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "I6RuthGt0m4",
+   "short": true,
+   "canal": "e.l.f. Cosmetics"
+  }
+ },
+ "elf-glow-reviver-lip-oil-glimmer": {
+  "general": [],
+  "variantes": {
+   "divine-wine": [
+    {
+     "f": "productos/elf-glow-reviver-lip-oil-glimmer--divine-wine-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil-glimmer--divine-wine-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil-glimmer--divine-wine-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "princess-cut": [
+    {
+     "f": "productos/elf-glow-reviver-lip-oil-glimmer--princess-cut-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil-glimmer--princess-cut-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil-glimmer--princess-cut-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "ZVHlbtegcoY",
+   "short": true,
+   "canal": "e.l.f. Cosmetics"
+  }
+ },
+ "elf-glow-reviver-lip-oil": {
+  "general": [
+   {
+    "f": "productos/elf-glow-reviver-lip-oil--general-1.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {
+   "hot-as-fudge": [
+    {
+     "f": "productos/elf-glow-reviver-lip-oil--hot-as-fudge-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil--hot-as-fudge-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil--hot-as-fudge-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "jam": [
+    {
+     "f": "productos/elf-glow-reviver-lip-oil--jam-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil--jam-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-glow-reviver-lip-oil--jam-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "p-gLpil7oN8",
+   "short": true,
+   "canal": "e.l.f. Cosmetics"
+  }
+ },
+ "elf-hydrating-camo-concealer": {
+  "general": [],
+  "variantes": {
+   "fair-warm": [
+    {
+     "f": "productos/elf-hydrating-camo-concealer--fair-warm-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--fair-warm-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--fair-warm-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--fair-warm-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "medium-beige": [
+    {
+     "f": "productos/elf-hydrating-camo-concealer--medium-beige-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--medium-beige-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--medium-beige-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "medium-peach": [
+    {
+     "f": "productos/elf-hydrating-camo-concealer--medium-peach-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--medium-peach-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--medium-peach-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "tan-walnut": [
+    {
+     "f": "productos/elf-hydrating-camo-concealer--tan-walnut-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--tan-walnut-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-hydrating-camo-concealer--tan-walnut-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "elf-power-grip-primer": {
+  "general": [
+   {
+    "f": "productos/elf-power-grip-primer--general-1.webp",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "f": "productos/elf-power-grip-primer--general-2.webp",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "f": "productos/elf-power-grip-primer--general-3.webp",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "f": "productos/elf-power-grip-primer--general-4.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {},
+  "video": {
+   "yt": "GRod61vyENc",
+   "short": false,
+   "canal": "e.l.f. Cosmetics"
+  }
+ },
+ "elf-power-grip-setting-spray": {
+  "general": [],
+  "variantes": {
+   "unico": [
+    {
+     "f": "productos/elf-power-grip-setting-spray--unico-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-power-grip-setting-spray--unico-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-power-grip-setting-spray--unico-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/elf-power-grip-setting-spray--unico-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "2gSsycnLGHQ",
+   "short": true,
+   "canal": "e.l.f. Cosmetics"
+  }
+ },
+ "ecotools-start-the-day-beautifully": {
+  "general": [],
+  "variantes": {
+   "kit": [
+    {
+     "f": "productos/ecotools-start-the-day-beautifully--kit-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/ecotools-start-the-day-beautifully--kit-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/ecotools-start-the-day-beautifully--kit-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/ecotools-start-the-day-beautifully--kit-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "garnier-agua-micelar-piel-sensible": {
+  "general": [],
+  "variantes": {
+   "400-ml": [
+    {
+     "f": "productos/garnier-agua-micelar-piel-sensible--400-ml-1.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "eQBEQI_0f9A",
+   "short": false,
+   "canal": "Garnier"
+  }
+ },
+ "l-oreal-paris-plump-ambition": {
+  "general": [],
+  "variantes": {
+   "berry-jolie": [
+    {
+     "f": "productos/l-oreal-paris-plump-ambition--berry-jolie-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/l-oreal-paris-plump-ambition--berry-jolie-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/l-oreal-paris-plump-ambition--berry-jolie-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "fWWw7ibmZNo",
+   "short": false,
+   "canal": "L'Oréal Paris"
+  }
+ },
+ "l-oreal-paris-telescopic-original": {
+  "general": [],
+  "variantes": {
+   "905-black": [
+    {
+     "f": "productos/l-oreal-paris-telescopic-original--905-black-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/l-oreal-paris-telescopic-original--905-black-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/l-oreal-paris-telescopic-original--905-black-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/l-oreal-paris-telescopic-original--905-black-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "JRExWkdWarY",
+   "short": false,
+   "canal": "L'Oréal Paris"
+  }
+ },
+ "l-oreal-paris-voluminous-panorama": {
+  "general": [
+   {
+    "f": "productos/l-oreal-paris-voluminous-panorama--general-1.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {
+   "700-volumizing-black": [],
+   "702-black-brown": []
+  },
+  "video": {
+   "yt": "r_IfJZpgEO8",
+   "short": true,
+   "canal": "L'Oréal Paris"
+  }
+ },
+ "maybelline-fit-me-matte-poreless-polvo": {
+  "general": [],
+  "variantes": {
+   "120-classic-ivory": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless-polvo--120-classic-ivory-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless-polvo--120-classic-ivory-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "230-natural-buff": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless-polvo--230-natural-buff-1.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "maybelline-fit-me-matte-poreless": {
+  "general": [],
+  "variantes": {
+   "122-creamy-beige": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--122-creamy-beige-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--122-creamy-beige-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--122-creamy-beige-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "220-natural-beige": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--220-natural-beige-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--220-natural-beige-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--220-natural-beige-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "222-true-beige": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--222-true-beige-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--222-true-beige-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--222-true-beige-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "310-sun-beige": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--310-sun-beige-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--310-sun-beige-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--310-sun-beige-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "322-warm-honey": [
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--322-warm-honey-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--322-warm-honey-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-fit-me-matte-poreless--322-warm-honey-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "jxKaMl3RYGA",
+   "short": false,
+   "canal": "Maybelline New York"
+  }
+ },
+ "maybelline-lash-sensational-firework": {
+  "general": [],
+  "variantes": {
+   "very-black": [
+    {
+     "f": "productos/maybelline-lash-sensational-firework--very-black-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lash-sensational-firework--very-black-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lash-sensational-firework--very-black-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "maybelline-lash-sensational-sky-high": {
+  "general": [],
+  "variantes": {
+   "very-black": [
+    {
+     "f": "productos/maybelline-lash-sensational-sky-high--very-black-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lash-sensational-sky-high--very-black-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lash-sensational-sky-high--very-black-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "2KLatiBaPIs",
+   "short": false,
+   "canal": "Maybelline New York"
+  }
+ },
+ "maybelline-lifter-gloss": {
+  "general": [],
+  "variantes": {
+   "honey-d-toffee": [
+    {
+     "f": "productos/maybelline-lifter-gloss--honey-d-toffee-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lifter-gloss--honey-d-toffee-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lifter-gloss--honey-d-toffee-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "topaz": [
+    {
+     "f": "productos/maybelline-lifter-gloss--topaz-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lifter-gloss--topaz-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-lifter-gloss--topaz-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "maybelline-superstay-vinyl-ink": {
+  "general": [],
+  "variantes": {
+   "peppy": [
+    {
+     "f": "productos/maybelline-superstay-vinyl-ink--peppy-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-superstay-vinyl-ink--peppy-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/maybelline-superstay-vinyl-ink--peppy-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "l3R9pOHp7e4",
+   "short": true,
+   "canal": "Maybelline New York"
+  }
+ },
+ "nyx-bare-with-me-concealer-serum": {
+  "general": [],
+  "variantes": {
+   "vanilla": [
+    {
+     "f": "productos/nyx-bare-with-me-concealer-serum--vanilla-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-bare-with-me-concealer-serum--vanilla-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-bare-with-me-concealer-serum--vanilla-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-bare-with-me-concealer-serum--vanilla-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "nyx-buttermelt-blush": {
+  "general": [
+   {
+    "f": "productos/nyx-buttermelt-blush--general-1.webp",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "f": "productos/nyx-buttermelt-blush--general-2.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {
+   "getting-butta": [
+    {
+     "f": "productos/nyx-buttermelt-blush--getting-butta-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-blush--getting-butta-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-blush--getting-butta-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "u-know-butta": [
+    {
+     "f": "productos/nyx-buttermelt-blush--u-know-butta-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-blush--u-know-butta-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-blush--u-know-butta-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "ZRSy_J3JddE",
+   "short": true,
+   "canal": "NYX Professional Makeup"
+  }
+ },
+ "nyx-buttermelt-bronzer": {
+  "general": [],
+  "variantes": {
+   "butta-ballin": [
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-ballin-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-ballin-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-ballin-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-ballin-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "butta-biscuit": [
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-biscuit-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-biscuit-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-biscuit-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-biscuit-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "butta-d-down": [
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-d-down-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-d-down-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-d-down-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-bronzer--butta-d-down-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "nyx-buttermelt-highlighter": {
+  "general": [
+   {
+    "f": "productos/nyx-buttermelt-highlighter--general-1.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {
+   "bright-butta": [
+    {
+     "f": "productos/nyx-buttermelt-highlighter--bright-butta-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-highlighter--bright-butta-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-highlighter--bright-butta-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "u-butta-werk": [
+    {
+     "f": "productos/nyx-buttermelt-highlighter--u-butta-werk-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-highlighter--u-butta-werk-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-buttermelt-highlighter--u-butta-werk-3.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "HdaC1YP9Xws",
+   "short": true,
+   "canal": "NYX Professional Makeup"
+  }
+ },
+ "nyx-fat-oil-lip-drip": {
+  "general": [],
+  "variantes": {
+   "newsfeed": [
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--newsfeed-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--newsfeed-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--newsfeed-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--newsfeed-4.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--newsfeed-5.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "scrollin": [
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--scrollin-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--scrollin-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--scrollin-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--scrollin-4.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--scrollin-5.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "that-s-chic": [
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--that-s-chic-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--that-s-chic-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--that-s-chic-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--that-s-chic-4.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-fat-oil-lip-drip--that-s-chic-5.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ },
+ "nyx-lip-i-v-hydrating-gloss-stain": {
+  "general": [],
+  "variantes": {
+   "honey": [
+    {
+     "f": "productos/nyx-lip-i-v-hydrating-gloss-stain--honey-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-lip-i-v-hydrating-gloss-stain--honey-2.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-lip-i-v-hydrating-gloss-stain--honey-3.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/nyx-lip-i-v-hydrating-gloss-stain--honey-4.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "WQz0k-PgqZQ",
+   "short": true,
+   "canal": "NYX Professional Makeup"
+  }
+ },
+ "wet-n-wild-color-icon-blush": {
+  "general": [
+   {
+    "f": "productos/wet-n-wild-color-icon-blush--general-1.webp",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "f": "productos/wet-n-wild-color-icon-blush--general-2.webp",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "variantes": {
+   "bed-of-roses": [
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--bed-of-roses-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--bed-of-roses-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "mellow-wine": [
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--mellow-wine-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--mellow-wine-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "pearlescent-pink": [
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--pearlescent-pink-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--pearlescent-pink-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ],
+   "pinch-me-pink": [
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--pinch-me-pink-1.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "f": "productos/wet-n-wild-color-icon-blush--pinch-me-pink-2.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  "video": {
+   "yt": "H4MZVdCOS4E",
+   "short": false,
+   "canal": "wet n wild"
+  }
+ }
+}

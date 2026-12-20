@@ -29,9 +29,9 @@
   "_zonas": "Las zonas y tarifas son las del diseño, sin precio confirmado. Con tarifa null se muestra 'te la confirmamos por WhatsApp'.",
 
   "pagos": [
-    {"nombre": "Pago Móvil", "moneda": "en bolívares, a tasa BCV del día", "datos": []},
-    {"nombre": "Zelle", "moneda": "en dólares", "datos": []},
-    {"nombre": "USDT", "moneda": "red TRC20", "datos": []}
+    {"nombre": "Pago Móvil", "moneda": "En bolívares, a tasa BCV del día", "datos": []},
+    {"nombre": "Zelle", "moneda": "En dólares", "datos": []},
+    {"nombre": "USDT", "moneda": "Red TRC20", "datos": []}
   ],
   "_pagos": "datos = [{\"etiqueta\": \"Banco\", \"valor\": \"...\"}]. Vacío = 'te pasamos los datos por WhatsApp al confirmar'.",
 
