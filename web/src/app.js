@@ -362,7 +362,7 @@
     if (t.closest(".js-open-filters")) { openLayer("capa-filtros"); return; }
     if (t.closest(".js-close")) { closeLayers(); return; }
     var mo = t.closest(".js-more"); if (mo) { var g = mo.closest(".fgroup"); g.classList.toggle("open"); mo.textContent = g.classList.contains("open") ? "Ver menos" : mo.getAttribute("data-l") || mo.textContent; return; }
-    var vb = t.closest(".vid-btn"); if (vb) { var vw = vb.parentNode; vw.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vw.getAttribute("data-yt")) + '?autoplay=1&rel=0&playsinline=1" title="Video de cómo se aplica" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return; }
+    var vb = t.closest(".vid-btn"); if (vb) { var vw = vb.parentNode; vw.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vw.getAttribute("data-yt")) + '?autoplay=1&rel=0&playsinline=1" title="Video de cómo se aplica" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return; }
     var a = t.closest(".js-add"); if (a) { ev.preventDefault(); a.classList.remove("added"); void a.offsetWidth; a.classList.add("added"); quickAdd(a.getAttribute("data-slug")); return; }
     if (t.closest(".cart-layer [data-d]") || t.closest(".js-checkout [data-d]")) qtyClick(ev);
   });
