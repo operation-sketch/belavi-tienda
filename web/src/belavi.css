@@ -477,13 +477,12 @@ html.js .reveal.in{opacity:1;transform:none}
 .thumbs button:hover{transform:translateY(-2px)}
 .thumbs button[aria-current="true"]{border-color:var(--bl-fuscia)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.vid{position:relative;margin-top:14px;border-radius:var(--bl-radius-card);overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:var(--bl-shadow-card)}
-.vid.vid-short{aspect-ratio:9/16;max-width:260px}
-.vid-btn{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
-.vid-btn img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
-.vid-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:999px;background:var(--bl-fuscia);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.vid-play::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
-.vid-btn:hover .vid-play{transform:scale(1.06)}
-.vid-btn:focus-visible{outline:3px solid var(--bl-fuscia);outline-offset:-3px}
-.vid iframe{width:100%;height:100%;border:0;display:block}
+.pdp-media video{width:100%;height:100%;display:block;background:var(--bl-surface)}
+.pdp-media video.pvid-cover{object-fit:cover}.pdp-media video.pvid-contain{object-fit:contain}
+.thumb-vid{position:relative}
+.thumb-vid span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(49,0,6,.28)}
+.thumb-vid span::after{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.vid-link{all:unset;cursor:pointer;justify-self:start;display:inline-flex;align-items:center;gap:8px;font-family:var(--bl-font-ui);font-weight:800;font-size:14px;color:var(--bl-link);padding:6px 2px}
+.vid-link span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--bl-fuscia);color:#fff;font-size:11px;padding-left:2px}
+.vid-link:hover{color:var(--bl-fuscia)}.vid-link:focus-visible{outline:3px solid var(--bl-fuscia);outline-offset:2px;border-radius:8px}
 @media (min-width:1024px){.pdp-gal{position:sticky;top:90px}.pdp-media{position:relative;top:auto}}

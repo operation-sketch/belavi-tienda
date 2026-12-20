@@ -259,26 +259,37 @@
     var el = $(".js-pdp"); if (!el) return;
     var p = JSON.parse(el.getAttribute("data-p")), cur = Math.max(0, p.v.findIndex(function (v) { return v.s > 0; }));
     p.marca = p.marca; p.producto = p.producto;
-    var gi = 0;
+    var gi = 0, vEl = $(".js-pvid", el);
     function fotos() { var v = p.v[cur]; return v.g && v.g.length ? v.g : (v.i ? [v.i] : []); }
+    function nSlides() { return fotos().length + (p.vid ? 1 : 0); }
     function showImg(k, scroll) {
-      var fs = fotos(), pi = $(".js-pimg", el); if (!fs.length || !pi) return;
-      gi = (k + fs.length) % fs.length;
-      var u = imgUrl(fs[gi]);
-      pi.alt = p.marca + " " + p.producto + ", tono " + p.v[cur].n + (gi ? " (foto " + (gi + 1) + ")" : "");
-      if (pi.getAttribute("src") !== u) {
-        pi.classList.add("swap");
-        var nx = new Image(), cover = gi > 0;
-        nx.onload = function () { pi.src = nx.src; pi.classList.toggle("cover", cover); setTimeout(function () { pi.classList.remove("swap"); }, 40); };
-        nx.src = u;
+      var fs = fotos(), pi = $(".js-pimg", el), n = nSlides(); if (!n || !pi) return;
+      gi = (k + n) % n;
+      var isVid = p.vid && gi === fs.length;
+      if (vEl) {
+        vEl.hidden = !isVid; pi.hidden = isVid;
+        if (isVid) { var pr = vEl.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!vEl.paused) vEl.pause();
+      }
+      if (!isVid) {
+        var u = imgUrl(fs[gi]);
+        pi.alt = p.marca + " " + p.producto + ", tono " + p.v[cur].n + (gi ? " (foto " + (gi + 1) + ")" : "");
+        if (pi.getAttribute("src") !== u) {
+          pi.classList.add("swap");
+          var nx = new Image(), cover = gi > 0;
+          nx.onload = function () { pi.src = nx.src; pi.classList.toggle("cover", cover); setTimeout(function () { pi.classList.remove("swap"); }, 40); };
+          nx.src = u;
+        }
       }
       $$(".js-thumb", el).forEach(function (b, i) { b.setAttribute("aria-current", i === gi ? "true" : "false"); });
       var t = $$(".js-thumb", el)[gi]; if (scroll && t) { var box = t.parentNode; box.scrollTo({ left: t.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2, behavior: REDUCE ? "auto" : "smooth" }); }
     }
     function drawThumbs() {
       var fs = fotos(), box = $(".js-thumbs", el); if (!box) return;
-      box.innerHTML = fs.length < 2 ? "" : fs.map(function (f, k) { return '<button type="button" class="js-thumb" data-k="' + k + '" aria-label="Foto ' + (k + 1) + " de " + fs.length + '"><img src="' + esc(imgUrl(k ? f.replace(/\.webp$/, "-t.webp") : f)) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></button>'; }).join("");
-      $$(".js-gprev,.js-gnext", el).forEach(function (b) { b.hidden = fs.length < 2; });
+      var vt = $(".thumb-vid", box), vth = vt ? vt.outerHTML : "";
+      var n = fs.length + (vth ? 1 : 0);
+      box.innerHTML = n < 2 ? "" : fs.map(function (f, k) { return '<button type="button" class="js-thumb" data-k="' + k + '" aria-label="Foto ' + (k + 1) + " de " + n + '"><img src="' + esc(imgUrl(k ? f.replace(/\.webp$/, "-t.webp") : f)) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></button>'; }).join("") +
+        (vth ? vth.replace(/data-k="\d+"/, 'data-k="' + fs.length + '"') : "");
+      $$(".js-gprev,.js-gnext", el).forEach(function (b) { b.hidden = n < 2; });
     }
     var main = $(".js-gmain", el), tx = null;
     if (main) {
@@ -300,6 +311,7 @@
       var th = ev.target.closest(".js-thumb"); if (th) { showImg(+th.getAttribute("data-k"), true); return; }
       if (ev.target.closest(".js-gprev")) { showImg(gi - 1, true); return; }
       if (ev.target.closest(".js-gnext")) { showImg(gi + 1, true); return; }
+      if (ev.target.closest(".js-govid")) { showImg(fotos().length, true); if (main && main.getBoundingClientRect().top < 0) main.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); return; }
       if (ev.target.closest(".js-add-pdp")) add(p, cur);
     });
     el.addEventListener("keydown", function (ev) {
@@ -362,7 +374,6 @@
     if (t.closest(".js-open-filters")) { openLayer("capa-filtros"); return; }
     if (t.closest(".js-close")) { closeLayers(); return; }
     var mo = t.closest(".js-more"); if (mo) { var g = mo.closest(".fgroup"); g.classList.toggle("open"); mo.textContent = g.classList.contains("open") ? "Ver menos" : mo.getAttribute("data-l") || mo.textContent; return; }
-    var vb = t.closest(".vid-btn"); if (vb) { var vw = vb.parentNode; vw.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vw.getAttribute("data-yt")) + '?autoplay=1&rel=0&playsinline=1" title="Video de cómo se aplica" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return; }
     var a = t.closest(".js-add"); if (a) { ev.preventDefault(); a.classList.remove("added"); void a.offsetWidth; a.classList.add("added"); quickAdd(a.getAttribute("data-slug")); return; }
     if (t.closest(".cart-layer [data-d]") || t.closest(".js-checkout [data-d]")) qtyClick(ev);
   });
