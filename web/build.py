@@ -31,7 +31,7 @@ CATEGORIAS = [
 ]
 KW = {"labios": "labial labiales labio boca gloss lip brillo", "rostro": "cara piel maquillaje", "ojos": "mascara rimel pestanas pestañas",
       "cejas": "ceja", "skincare": "limpieza piel cuidado desmaquillar", "brochas": "brocha pincel pinceles accesorios"}
-SUGERENCIAS = ["labial", "gloss", "base", "corrector", "rubor", "bronceador", "pestañina", "NYX", "e.l.f.", "Maybelline"]
+SUGERENCIAS = ["Labial", "Gloss", "Base", "Corrector", "Rubor", "Bronceador", "Pestañina", "NYX", "e.l.f.", "Maybelline"]
 ESTADOS = ["Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar", "Carabobo", "Cojedes", "Delta Amacuro",
            "Distrito Capital", "Falcón", "Guárico", "La Guaira", "Lara", "Mérida", "Miranda", "Monagas", "Nueva Esparta",
            "Portuguesa", "Sucre", "Táchira", "Trujillo", "Yaracuy", "Zulia"]
