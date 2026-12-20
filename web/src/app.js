@@ -88,12 +88,12 @@
     var c = load(), body = $(".js-cart-body");
     if (!body) return;
     if (!c.length) {
-      body.innerHTML = '<div style="text-align:center"><img src="' + PRE + 'brand/mascota-pose-3.svg" alt="" width="140" height="170" style="margin:0 auto 10px"><h3 style="font-size:22px">todavía no tienes <span class="pill pill-fuscia">nada</span></h3><p class="serif" style="margin:8px 0 16px">Arma tu selección con calma. Si no sabes por dónde empezar, escríbenos y te acompañamos.</p><a class="btn btn-primary btn-block" href="' + PRE + 'tienda/">Ver catálogo</a></div>';
+      body.innerHTML = '<div style="text-align:center"><img src="' + PRE + 'brand/mascota-pose-3.svg" alt="" width="140" height="170" style="margin:0 auto 10px"><h3 style="font-size:22px">Todavía no tienes <span class="pill pill-fuscia">nada</span></h3><p class="serif" style="margin:8px 0 16px">Arma tu selección con calma. Si no sabes por dónde empezar, escríbenos y te acompañamos.</p><a class="btn btn-primary btn-block" href="' + PRE + 'tienda/">Ver catálogo</a></div>';
       return;
     }
     var t = totals(c);
     body.innerHTML = c.map(function (l, i) { return lineHTML(l, i, true); }).join("") +
-      '<div class="total"><div><p class="label">Subtotal</p><p class="small">sin incluir envío</p></div><div style="text-align:right"><span class="usd">' + usd(t) + '</span><br><span class="bs">' + bs(t) + "</span></div></div>" +
+      '<div class="total"><div><p class="label">Subtotal</p><p class="small">Sin incluir envío</p></div><div style="text-align:right"><span class="usd">' + usd(t) + '</span><br><span class="bs">' + bs(t) + "</span></div></div>" +
       (B.tasa ? '<p class="small">El monto en bolívares se recalcula al confirmar.</p>' : "") +
       '<a class="btn btn-whatsapp btn-block" style="margin-top:14px" href="' + PRE + 'carrito/">Continuar con mi pedido</a>';
   }
@@ -166,7 +166,7 @@
         var ps = p.v.map(function (v) { return v.p; }).filter(function (x) { return x != null; }), min = ps.length ? Math.min.apply(null, ps) : null;
         var stock = p.v.some(function (v) { return v.s > 0; });
         return '<li class="result card" style="--i:' + hits.indexOf(p) + '">' + (function () { var vv = p.v.filter(function (v) { return v.s; })[0] || p.v[0]; return mini(vv.i, vv.h); })() + '<div style="flex:1;min-width:0"><span class="brand">' + esc(p.marca) + '</span><br><a href="' + PRE + "producto/" + p.slug + '/">' + esc(p.producto) + "</a><br>" +
-          (min != null ? '<span class="usd" style="font-size:19px">' + usd(min) + '</span> <span class="bs">' + bs(min) + "</span>" : '<span class="ask">precio por WhatsApp</span>') + "</div>" + (stock ? "" : '<span class="tag">sin stock</span>') + "</li>";
+          (min != null ? '<span class="usd" style="font-size:19px">' + usd(min) + '</span> <span class="bs">' + bs(min) + "</span>" : '<span class="ask">Precio por WhatsApp</span>') + "</div>" + (stock ? "" : '<span class="tag">sin stock</span>') + "</li>";
       }).join("");
       empty.hidden = hits.length > 0;
       var wa = empty.querySelector(".js-wa"); if (wa) wa.href = waUrl("Hola Belavi, estoy buscando: " + q);
@@ -225,7 +225,7 @@
           html = hits.length ? '<ul class="hs-list" role="listbox">' + hits.slice(0, 6).map(function (p) {
             var v = firstV(p), mp = minPrice(p);
             return '<li role="option"><a href="' + PRE + "producto/" + p.slug + '/">' + mini(v.i, v.h) + '<span class="hs-t"><span class="brand">' + esc(p.marca) + "</span><b>" + esc(p.producto) + "</b></span>" + (mp != null ? '<span class="usd">' + usd(mp) + "</span>" : "") + "</a></li>";
-          }).join("") + '</ul><a class="hs-all" href="' + PRE + "tienda/?q=" + encodeURIComponent(q) + '">ver ' + (hits.length === 1 ? "el resultado" : "los " + hits.length + " resultados") + " para “" + esc(q) + "” →</a>"
+          }).join("") + '</ul><a class="hs-all" href="' + PRE + "tienda/?q=" + encodeURIComponent(q) + '">Ver ' + (hits.length === 1 ? "el resultado" : "los " + hits.length + " resultados") + " para “" + esc(q) + "” →</a>"
             : '<p class="hs-empty">No encontramos “' + esc(q) + '”. <a href="' + esc(waUrl("Hola Belavi, estoy buscando: " + q)) + '" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></p>';
         }
         pop.innerHTML = html; pop.hidden = false; input.setAttribute("aria-expanded", "true"); sel = -1;
@@ -259,23 +259,47 @@
     var el = $(".js-pdp"); if (!el) return;
     var p = JSON.parse(el.getAttribute("data-p")), cur = Math.max(0, p.v.findIndex(function (v) { return v.s > 0; }));
     p.marca = p.marca; p.producto = p.producto;
+    var gi = 0;
+    function fotos() { var v = p.v[cur]; return v.g && v.g.length ? v.g : (v.i ? [v.i] : []); }
+    function showImg(k, scroll) {
+      var fs = fotos(), pi = $(".js-pimg", el); if (!fs.length || !pi) return;
+      gi = (k + fs.length) % fs.length;
+      var u = imgUrl(fs[gi]);
+      pi.alt = p.marca + " " + p.producto + ", tono " + p.v[cur].n + (gi ? " (foto " + (gi + 1) + ")" : "");
+      if (pi.getAttribute("src") !== u) {
+        pi.classList.add("swap");
+        var nx = new Image(), cover = gi > 0;
+        nx.onload = function () { pi.src = nx.src; pi.classList.toggle("cover", cover); setTimeout(function () { pi.classList.remove("swap"); }, 40); };
+        nx.src = u;
+      }
+      $$(".js-thumb", el).forEach(function (b, i) { b.setAttribute("aria-current", i === gi ? "true" : "false"); });
+      var t = $$(".js-thumb", el)[gi]; if (scroll && t) { var box = t.parentNode; box.scrollTo({ left: t.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2, behavior: REDUCE ? "auto" : "smooth" }); }
+    }
+    function drawThumbs() {
+      var fs = fotos(), box = $(".js-thumbs", el); if (!box) return;
+      box.innerHTML = fs.length < 2 ? "" : fs.map(function (f, k) { return '<button type="button" class="js-thumb" data-k="' + k + '" aria-label="Foto ' + (k + 1) + " de " + fs.length + '"><img src="' + esc(imgUrl(k ? f.replace(/\.webp$/, "-t.webp") : f)) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></button>'; }).join("");
+      $$(".js-gprev,.js-gnext", el).forEach(function (b) { b.hidden = fs.length < 2; });
+    }
+    var main = $(".js-gmain", el), tx = null;
+    if (main) {
+      main.addEventListener("touchstart", function (ev) { tx = ev.touches[0].clientX; }, { passive: true });
+      main.addEventListener("touchend", function (ev) { if (tx == null) return; var dx = ev.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) showImg(gi + (dx < 0 ? 1 : -1), true); });
+    }
     function draw() {
       var v = p.v[cur];
       $$(".js-tono", el).forEach(function (b, i) { b.setAttribute("aria-checked", i === cur); });
       $$(".js-tono-name", el).forEach(function (n) { n.textContent = v.n; });
-      $(".js-stock", el).textContent = v.s ? (v.s === 1 ? "queda 1" : "quedan " + v.s) : "sin stock ahora mismo";
+      $(".js-stock", el).textContent = v.s ? (v.s === 1 ? "Queda 1" : "Quedan " + v.s) : "Sin stock ahora mismo";
       if (v.p != null) { $$(".js-price", el).forEach(function (n) { n.textContent = usd(v.p); }); var b = $(".js-bs", el); if (b) b.textContent = bs(v.p) ? bs(v.p) + " · a tasa BCV de hoy" : ""; }
-      var pi = $(".js-pimg", el);
-      if (pi && v.i && pi.getAttribute("src") !== imgUrl(v.i)) {
-        pi.classList.add("swap");
-        var nx = new Image(); nx.onload = function () { pi.src = nx.src; pi.alt = p.marca + " " + p.producto + ", tono " + v.n; setTimeout(function () { pi.classList.remove("swap"); }, 40); };
-        nx.src = imgUrl(v.i);
-      }
+      drawThumbs(); showImg(0, false);
       var ph = $(".js-ph", el); if (ph) { ph.style.background = v.h; ph.classList.add("swap"); setTimeout(function () { ph.classList.remove("swap"); }, 260); }
       var btn = $(".js-add-pdp", el); if (btn) { btn.disabled = !v.s; btn.textContent = v.s ? "Agregar" : "Sin stock"; }
     }
     el.addEventListener("click", function (ev) {
       var t = ev.target.closest(".js-tono"); if (t) { cur = +t.getAttribute("data-i"); draw(); }
+      var th = ev.target.closest(".js-thumb"); if (th) { showImg(+th.getAttribute("data-k"), true); return; }
+      if (ev.target.closest(".js-gprev")) { showImg(gi - 1, true); return; }
+      if (ev.target.closest(".js-gnext")) { showImg(gi + 1, true); return; }
       if (ev.target.closest(".js-add-pdp")) add(p, cur);
     });
     el.addEventListener("keydown", function (ev) {
@@ -337,7 +361,8 @@
     if (t.closest(".js-open-cart")) { openCart(); return; }
     if (t.closest(".js-open-filters")) { openLayer("capa-filtros"); return; }
     if (t.closest(".js-close")) { closeLayers(); return; }
-    var mo = t.closest(".js-more"); if (mo) { var g = mo.closest(".fgroup"); g.classList.toggle("open"); mo.textContent = g.classList.contains("open") ? "ver menos" : mo.getAttribute("data-l") || mo.textContent; return; }
+    var mo = t.closest(".js-more"); if (mo) { var g = mo.closest(".fgroup"); g.classList.toggle("open"); mo.textContent = g.classList.contains("open") ? "Ver menos" : mo.getAttribute("data-l") || mo.textContent; return; }
+    var vb = t.closest(".vid-btn"); if (vb) { var vw = vb.parentNode; vw.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vw.getAttribute("data-yt")) + '?autoplay=1&rel=0&playsinline=1" title="Video de cómo se aplica" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return; }
     var a = t.closest(".js-add"); if (a) { ev.preventDefault(); a.classList.remove("added"); void a.offsetWidth; a.classList.add("added"); quickAdd(a.getAttribute("data-slug")); return; }
     if (t.closest(".cart-layer [data-d]") || t.closest(".js-checkout [data-d]")) qtyClick(ev);
   });
