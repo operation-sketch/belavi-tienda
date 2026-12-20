@@ -454,21 +454,27 @@ def producto(cfg, p, prods):
         media = '<img class="js-pimg" src="%s" alt="%s %s, tono %s" width="%d" height="%d" fetchpriority="high">' % (e(src(pre, im0)), e(p["marca"]), e(p["producto"]), e(v0["nombre"]), w, h)
     else:
         media = '<span class="ph js-ph" style="background:%s"></span>' % e(v0["hex"])
+    vid = p.get("video")  # {"f": mp4, "p": poster, "fit": "cover"|"contain"} — último slide de la galería
     def thumbs(v):
         fs = v.get("fotos") or []
-        if len(fs) < 2:
+        n = len(fs) + (1 if vid else 0)
+        if n < 2:
             return ""
-        return "".join('<button type="button" class="js-thumb" data-k="%d" aria-label="Foto %d de %d"%s><img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async"></button>' % (
-            k, k + 1, len(fs), ' aria-current="true"' if k == 0 else "", e(src(pre, f if k == 0 else f[:-5] + "-t.webp"))) for k, f in enumerate(fs))
-    nav = '<button type="button" class="gal-nav prev js-gprev" aria-label="Foto anterior">‹</button><button type="button" class="gal-nav next js-gnext" aria-label="Foto siguiente">›</button>' if len(v0.get("fotos") or []) > 1 else ""
-    vid = p.get("video")
-    video = ('<div class="vid%s js-vid" data-yt="%s"><button type="button" class="vid-btn" aria-label="Ver video: cómo se aplica %s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-play" aria-hidden="true"></span></button></div><p class="small" style="margin-top:6px">Video oficial de %s en YouTube.</p>' % (
-        " vid-short" if vid["short"] else "", e(vid["yt"]), e(p["producto"]), e(vid["yt"]), e(vid["canal"]))) if vid else ""
+        h = "".join('<button type="button" class="js-thumb" data-k="%d" aria-label="Foto %d de %d"%s><img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async"></button>' % (
+            k, k + 1, n, ' aria-current="true"' if k == 0 else "", e(src(pre, f if k == 0 else f[:-5] + "-t.webp"))) for k, f in enumerate(fs))
+        if vid:
+            h += '<button type="button" class="js-thumb thumb-vid" data-k="%d" aria-label="Video: cómo se aplica"><img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async"><span aria-hidden="true"></span></button>' % (len(fs), e(src(pre, vid["p"])))
+        return h
+    nslides = len(v0.get("fotos") or []) + (1 if vid else 0)
+    nav = '<button type="button" class="gal-nav prev js-gprev" aria-label="Anterior">‹</button><button type="button" class="gal-nav next js-gnext" aria-label="Siguiente">›</button>' if nslides > 1 else ""
+    vtag = ('<video class="js-pvid pvid-%s" muted loop playsinline preload="none" poster="%s" hidden><source src="%s" type="video/mp4"></video>' % (
+        vid.get("fit", "cover"), e(src(pre, vid["p"])), e(src(pre, vid["f"])))) if vid else ""
+    vlink = ('<button type="button" class="vid-link js-govid"><span aria-hidden="true">▶</span> Mira cómo se aplica</button>') if vid else ""
     rel = [x for x in prods if x["categoria"] == p["categoria"] and x["slug"] != p["slug"]][:4]
     tip = ('<div class="bela sticker" style="margin-top:8px"><img src="%sbrand/mascota-pose-5.svg" alt="Bela" width="120" height="150" loading="lazy"><div><h2 style="font-size:20px">Bela te <span class="pill pill-fuscia">cuenta</span></h2><p>%s</p></div></div>' % (pre, e(p["tip_bela"]))) if p["tip_bela"] else ""
     ask = "Hola Belavi, tengo una pregunta sobre %s %s." % (p["marca"], p["producto"])
     data = {"slug": p["slug"], "marca": p["marca"], "producto": p["producto"],
-            "v": [{"n": v["nombre"], "p": v["precio"], "s": v["stock"], "h": v["hex"], "sku": v["sku"], "i": v["img"], "g": v.get("fotos") or []} for v in vs]}
+            "v": [{"n": v["nombre"], "p": v["precio"], "s": v["stock"], "h": v["hex"], "sku": v["sku"], "i": v["img"], "g": v.get("fotos") or []} for v in vs], "vid": bool(vid)}
     precio = usd(v0["precio"]) if v0["precio"] is not None else "Precio por WhatsApp"
     b0 = bs(cfg, v0["precio"])
     sin_precio = v0["precio"] is None
@@ -477,7 +483,7 @@ def producto(cfg, p, prods):
     tono_lbl = "Tono" if len(vs) > 1 else ("Presentación" if p["categoria"] in ("skincare", "brochas") else "Tono")
     body = f'''{crumbs(pre, bc)}
 <div class="wrap"><article class="pdp js-pdp" data-p='{e(json.dumps(data, ensure_ascii=False))}'>
-  <div class="pdp-gal"><div class="pdp-media js-gmain">{media}{nav}{'<span class="tag">Sin stock</span>' if p["stock"] == 0 else ''}</div><div class="thumbs js-thumbs" aria-label="Más fotos">{thumbs(v0)}</div></div>
+  <div class="pdp-gal"><div class="pdp-media js-gmain">{media}{vtag}{nav}{'<span class="tag">Sin stock</span>' if p["stock"] == 0 else ''}</div><div class="thumbs js-thumbs" aria-label="Más fotos">{thumbs(v0)}</div>{vlink}</div>
   <div>
     <p class="brand">{e(p["marca"])}</p>
     <h1>{e(p["producto"])}</h1>
@@ -492,7 +498,6 @@ def producto(cfg, p, prods):
     <p class="serif">{e(p["descripcion"])}</p>
     <h2 class="h3" style="margin-top:18px">Cómo se <span class="pill">usa</span></h2>
     <p class="serif">{e(p["como_se_usa"])}</p>
-    {video}
     {tip}
     <a class="btn btn-whatsapp btn-sm js-wa" style="margin-top:18px" data-wa="{e(ask)}" href="{e(wa_link(cfg, ask))}" rel="noopener" target="_blank">{ICON_WA}Pregúntale a Belavi</a>
   </div>
