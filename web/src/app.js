@@ -261,13 +261,15 @@
     p.marca = p.marca; p.producto = p.producto;
     var gi = 0, vEl = $(".js-pvid", el);
     function fotos() { var v = p.v[cur]; return v.g && v.g.length ? v.g : (v.i ? [v.i] : []); }
-    function nSlides() { return fotos().length + (p.vid ? 1 : 0); }
+    function cv() { return p.v[cur].vd; }
+    function nSlides() { return fotos().length + (cv() ? 1 : 0); }
     function showImg(k, scroll) {
       var fs = fotos(), pi = $(".js-pimg", el), n = nSlides(); if (!n || !pi) return;
       gi = (k + n) % n;
-      var isVid = p.vid && gi === fs.length;
+      var isVid = !!cv() && gi === fs.length;
       if (vEl) {
         vEl.hidden = !isVid; pi.hidden = isVid;
+        var box = vEl.parentNode; box.classList.toggle("is-vid", !!isVid); box.style.aspectRatio = isVid ? (vEl.getAttribute("data-ar") || "") : "";
         if (isVid) { var pr = vEl.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!vEl.paused) vEl.pause();
       }
       if (!isVid) {
@@ -285,9 +287,9 @@
     }
     function drawThumbs() {
       var fs = fotos(), box = $(".js-thumbs", el); if (!box) return;
-      var vt = $(".thumb-vid", box), vth = vt ? vt.outerHTML : "";
+      var d = cv(), vth = d ? '<button type="button" class="js-thumb thumb-vid" data-k="0" aria-label="Video: cómo se aplica"><img src="' + esc(imgUrl(d.p)) + '" alt="" width="64" height="64" loading="lazy" decoding="async"><span aria-hidden="true"></span></button>' : "";
       var n = fs.length + (vth ? 1 : 0);
-      box.innerHTML = n < 2 ? "" : fs.map(function (f, k) { return '<button type="button" class="js-thumb" data-k="' + k + '" aria-label="Foto ' + (k + 1) + " de " + n + '"><img src="' + esc(imgUrl(k ? f.replace(/\.webp$/, "-t.webp") : f)) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></button>'; }).join("") +
+      box.innerHTML = n < 2 ? "" : fs.map(function (f, k) { return '<button type="button" class="js-thumb" data-k="' + k + '" aria-label="Foto ' + (k + 1) + " de " + n + '"><img src="' + esc(imgUrl(f.replace(/\.webp$/, k ? "-t.webp" : "-m.webp"))) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></button>'; }).join("") +
         (vth ? vth.replace(/data-k="\d+"/, 'data-k="' + fs.length + '"') : "");
       $$(".js-gprev,.js-gnext", el).forEach(function (b) { b.hidden = n < 2; });
     }
@@ -302,6 +304,11 @@
       $$(".js-tono-name", el).forEach(function (n) { n.textContent = v.n; });
       $(".js-stock", el).textContent = v.s ? (v.s === 1 ? "Queda 1" : "Quedan " + v.s) : "Sin stock ahora mismo";
       if (v.p != null) { $$(".js-price", el).forEach(function (n) { n.textContent = usd(v.p); }); var b = $(".js-bs", el); if (b) b.textContent = bs(v.p) ? bs(v.p) + " · a tasa BCV de hoy" : ""; }
+      if (vEl) {
+        var d = cv();
+        if (d && vEl.getAttribute("data-src") !== d.f) { vEl.pause(); vEl.poster = imgUrl(d.p); vEl.setAttribute("data-ar", d.ar); vEl.setAttribute("data-src", d.f); $("source", vEl).src = imgUrl(d.f); vEl.load(); }
+        $$(".js-govid", el).forEach(function (b) { b.hidden = !d; });
+      }
       drawThumbs(); showImg(0, false);
       var ph = $(".js-ph", el); if (ph) { ph.style.background = v.h; ph.classList.add("swap"); setTimeout(function () { ph.classList.remove("swap"); }, 260); }
       var btn = $(".js-add-pdp", el); if (btn) { btn.disabled = !v.s; btn.textContent = v.s ? "Agregar" : "Sin stock"; }
