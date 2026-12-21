@@ -65,6 +65,11 @@ button{font:inherit;color:inherit}
 .sticker{border:var(--bl-sticker-border);box-shadow:var(--bl-sticker-shadow);border-radius:18px;background:var(--bl-verde)}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
 .swatches span{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bl-border)}
+.pcard .swatches{position:relative;z-index:2;gap:4px}
+.swatches button{width:26px;height:26px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--bl-border);cursor:pointer;transition:transform .2s var(--ease-pop),box-shadow .2s}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bl-fuscia);transform:scale(1.08)}
+.swatches button:focus-visible{outline:3px solid var(--bl-fuscia);outline-offset:2px}
+.pcard .pimg img{transition:opacity .25s ease}.pcard .pimg img.swap{opacity:.35}
 .icon-btn{width:44px;height:44px;border:0;background:transparent;color:var(--bl-vino);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:999px;position:relative}
 .icon-btn:hover{background:rgba(255,246,250,.7)}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--bl-border);background:var(--bl-surface);color:var(--bl-vino);font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer}
@@ -479,7 +484,10 @@ html.js .reveal.in{opacity:1;transform:none}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .pdp-media video{width:100%;height:100%;display:block;background:var(--bl-surface)}
 .pdp-media video.pvid-cover{object-fit:cover}.pdp-media video.pvid-contain{object-fit:contain}
-.pdp-media.is-vid{width:100%;max-height:min(78vh,760px);background:#1E0A10}.pdp-media.is-vid video{background:#1E0A10}
+.pdp-media.is-vid{width:100%;max-height:min(78vh,760px);background:var(--bl-rosa)}
+.pdp-media.is-vid::before{content:"";position:absolute;inset:-40px;background:var(--vbg) center/cover no-repeat;filter:blur(28px) saturate(1.15);transform:scale(1.08);opacity:.9}
+.pdp-media.is-vid video{position:relative;z-index:1;background:transparent}
+.pdp-media.is-vid .gal-nav{z-index:2}
 .pdp-media.is-vid .gal-nav{background:rgba(255,255,255,.82)}
 .thumb-vid{position:relative}
 .thumb-vid span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(49,0,6,.28)}
