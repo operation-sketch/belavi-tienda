@@ -83,6 +83,7 @@ def load():
             vk = re.sub(r"\.webp$", "", v["img"].split("--")[-1]) if v["img"] else ""
             extra = [x["f"] for x in g.get("variantes", {}).get(vk, [])]
             v["fotos"] = ([v["img"]] if v["img"] else []) + extra + gen
+            v["video"] = (g.get("video_tono") or {}).get(vk) or p["video"]
     return cfg, out
 
 
@@ -107,6 +108,15 @@ def img_size(rel):
     if h[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", h[16:24])
     return 640, 640
+
+
+def mid(rel):
+    """Versión mediana (600 px, `-m.webp`) de la foto principal para tarjetas y miniaturas, si existe."""
+    if rel and rel.endswith(".webp"):
+        m = rel[:-5] + "-m.webp"
+        if os.path.exists(os.path.join(HERE, "static", m)):
+            return m
+    return rel
 
 
 def src(pre, u):
@@ -146,8 +156,8 @@ def card(cfg, p, pre, eager=False):
     tag = '<span class="tag">Sin stock</span>' if agotado else ""
     sw = "".join('<span style="background:%s"></span>' % e(v["hex"]) for v in p["variantes"][:5]) if len(p["variantes"]) > 1 else ""
     if p["img"]:
-        w, h = img_size(p["img"])
-        media = '<img src="%s" alt="%s %s" width="%d" height="%d" %s>' % (e(src(pre, p["img"])), e(p["marca"]), e(p["producto"]), w, h,
+        w, h = img_size(mid(p["img"]))
+        media = '<img src="%s" alt="%s %s" width="%d" height="%d" %s>' % (e(src(pre, mid(p["img"]))), e(p["marca"]), e(p["producto"]), w, h,
                                                                        'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"')
     else:
         media = '<span class="ph" style="background:%s"></span>' % e(p["hex"])
@@ -454,27 +464,31 @@ def producto(cfg, p, prods):
         media = '<img class="js-pimg" src="%s" alt="%s %s, tono %s" width="%d" height="%d" fetchpriority="high">' % (e(src(pre, im0)), e(p["marca"]), e(p["producto"]), e(v0["nombre"]), w, h)
     else:
         media = '<span class="ph js-ph" style="background:%s"></span>' % e(v0["hex"])
-    vid = p.get("video")  # {"f": mp4, "p": poster, "fit": "cover"|"contain"} — último slide de la galería
+    # Video "cómo se aplica" = último slide de la galería: {"f": mp4, "p": póster, "fit", "ar"}. Puede ser por tono (video_tono).
+    anyvid = next((v["video"] for v in vs if v.get("video")), None)
+    vid = v0.get("video") or anyvid
     def thumbs(v):
         fs = v.get("fotos") or []
+        vid = v.get("video")
         n = len(fs) + (1 if vid else 0)
         if n < 2:
             return ""
         h = "".join('<button type="button" class="js-thumb" data-k="%d" aria-label="Foto %d de %d"%s><img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async"></button>' % (
-            k, k + 1, n, ' aria-current="true"' if k == 0 else "", e(src(pre, f if k == 0 else f[:-5] + "-t.webp"))) for k, f in enumerate(fs))
+            k, k + 1, n, ' aria-current="true"' if k == 0 else "", e(src(pre, mid(f) if k == 0 else f[:-5] + "-t.webp"))) for k, f in enumerate(fs))
         if vid:
             h += '<button type="button" class="js-thumb thumb-vid" data-k="%d" aria-label="Video: cómo se aplica"><img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async"><span aria-hidden="true"></span></button>' % (len(fs), e(src(pre, vid["p"])))
         return h
-    nslides = len(v0.get("fotos") or []) + (1 if vid else 0)
+    nslides = len(v0.get("fotos") or []) + (1 if v0.get("video") else 0)
     nav = '<button type="button" class="gal-nav prev js-gprev" aria-label="Anterior">‹</button><button type="button" class="gal-nav next js-gnext" aria-label="Siguiente">›</button>' if nslides > 1 else ""
-    vtag = ('<video class="js-pvid pvid-%s" muted loop playsinline preload="none" poster="%s" hidden><source src="%s" type="video/mp4"></video>' % (
-        vid.get("fit", "cover"), e(src(pre, vid["p"])), e(src(pre, vid["f"])))) if vid else ""
-    vlink = ('<button type="button" class="vid-link js-govid"><span aria-hidden="true">▶</span> Mira cómo se aplica</button>') if vid else ""
+    vtag = ('<video class="js-pvid pvid-%s" data-ar="%s" data-src="%s" muted loop playsinline preload="none" poster="%s" hidden><source src="%s" type="video/mp4"></video>' % (
+        vid.get("fit", "contain"), e(vid.get("ar", "1/1")), e(vid["f"]), e(src(pre, vid["p"])), e(src(pre, vid["f"])))) if vid else ""
+    vlink = ('<button type="button" class="vid-link js-govid"%s><span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></span> Mira cómo se aplica</button>' % ("" if v0.get("video") else " hidden")) if vid else ""
     rel = [x for x in prods if x["categoria"] == p["categoria"] and x["slug"] != p["slug"]][:4]
     tip = ('<div class="bela sticker" style="margin-top:8px"><img src="%sbrand/mascota-pose-5.svg" alt="Bela" width="120" height="150" loading="lazy"><div><h2 style="font-size:20px">Bela te <span class="pill pill-fuscia">cuenta</span></h2><p>%s</p></div></div>' % (pre, e(p["tip_bela"]))) if p["tip_bela"] else ""
     ask = "Hola Belavi, tengo una pregunta sobre %s %s." % (p["marca"], p["producto"])
     data = {"slug": p["slug"], "marca": p["marca"], "producto": p["producto"],
-            "v": [{"n": v["nombre"], "p": v["precio"], "s": v["stock"], "h": v["hex"], "sku": v["sku"], "i": v["img"], "g": v.get("fotos") or []} for v in vs], "vid": bool(vid)}
+            "v": [{"n": v["nombre"], "p": v["precio"], "s": v["stock"], "h": v["hex"], "sku": v["sku"], "i": mid(v["img"]), "g": v.get("fotos") or [],
+                   "vd": ({"f": v["video"]["f"], "p": v["video"]["p"], "ar": v["video"].get("ar", "1/1")} if v.get("video") else None)} for v in vs], "vid": bool(vid)}
     precio = usd(v0["precio"]) if v0["precio"] is not None else "Precio por WhatsApp"
     b0 = bs(cfg, v0["precio"])
     sin_precio = v0["precio"] is None
@@ -664,7 +678,7 @@ def main():
 
     # catálogo para el buscador y el carrito
     cat = [{"slug": p["slug"], "marca": p["marca"], "producto": p["producto"], "cat": p["categoria"], "sub": p["subcategoria"], "kw": KW.get(p["categoria"], ""),
-            "v": [{"n": v["nombre"], "p": v["precio"], "s": v["stock"], "h": v["hex"], "sku": v["sku"], "i": v["img"]} for v in p["variantes"]]} for p in prods]
+            "v": [{"n": v["nombre"], "p": v["precio"], "s": v["stock"], "h": v["hex"], "sku": v["sku"], "i": mid(v["img"])} for v in p["variantes"]]} for p in prods]
     write("assets/catalogo.json", json.dumps(cat, ensure_ascii=False, separators=(",", ":")))
     write("site.webmanifest", json.dumps({"name": "Belavi", "short_name": "Belavi", "lang": "es-VE", "start_url": "./", "display": "standalone",
                                           "background_color": "#FACFE0", "theme_color": "#FACFE0",
