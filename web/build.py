@@ -154,7 +154,10 @@ def card(cfg, p, pre, eager=False):
     url = "%sproducto/%s/" % (pre, p["slug"])
     agotado = p["stock"] == 0
     tag = '<span class="tag">Sin stock</span>' if agotado else ""
-    sw = "".join('<span style="background:%s"></span>' % e(v["hex"]) for v in p["variantes"][:5]) if len(p["variantes"]) > 1 else ""
+    i0 = next((k for k, v in enumerate(p["variantes"]) if v["img"] == p["img"]), 0)
+    sw = "".join('<button type="button" class="js-sw" data-i="%d" data-img="%s" style="background:%s" aria-label="Ver tono %s" aria-pressed="%s"></button>' % (
+        k, e(src(pre, mid(v["img"]))) if v["img"] else "", e(v["hex"]), e(v["nombre"]), "true" if k == i0 else "false")
+        for k, v in enumerate(p["variantes"][:6])) if len(p["variantes"]) > 1 else ""
     if p["img"]:
         w, h = img_size(mid(p["img"]))
         media = '<img src="%s" alt="%s %s" width="%d" height="%d" %s>' % (e(src(pre, mid(p["img"]))), e(p["marca"]), e(p["producto"]), w, h,
@@ -175,7 +178,7 @@ def card(cfg, p, pre, eager=False):
             '<div class="row"><div class="price">%s</div>%s</div></article>') % (
         e(p["slug"]), e(p["marca"]), p["precio_min"] if p["precio_min"] is not None else 9999, e(p["categoria"]), e(p["subcategoria"]), 1 if p["stock"] > 0 else 0,
         e((p["marca"] + " " + p["producto"] + " " + p["subcategoria"] + " " + KW.get(p["categoria"], "") + " " + " ".join(v["nombre"] for v in p["variantes"])).lower()),
-        media, tag, e(p["marca"]), url, e(p["producto"]), ('<div class="swatches" aria-hidden="true">%s</div>' % sw) if sw else "", price, btn)
+        media, tag, e(p["marca"]), url, e(p["producto"]), ('<div class="swatches" role="group" aria-label="Tonos">%s</div>' % sw) if sw else "", price, btn)
 
 
 def header(pre, active):
